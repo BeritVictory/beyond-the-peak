@@ -7,6 +7,7 @@ import { TrekkingGuideSection } from "@/components/sections/TrekkingGuideSection
 import { StoriesSection } from "@/components/sections/StoriesSection";
 import { GallerySection } from "@/components/sections/GallerySection";
 import { PersonalChallengeSection } from "@/components/sections/PersonalChallengeSection";
+import { FaqAndContactSection } from "@/components/sections/FaqAndContactSection";
 import { FinalSummitSection } from "@/components/sections/FinalSummitSection";
 
 export default function HomePage() {
@@ -21,6 +22,7 @@ export default function HomePage() {
       <StoriesSection />
       <GallerySection />
       <PersonalChallengeSection />
+      <FaqAndContactSection />
       <FinalSummitSection />
     </>
   );

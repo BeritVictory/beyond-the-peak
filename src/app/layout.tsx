@@ -4,6 +4,7 @@ import "./globals.css";
 import { SmoothScrollProvider } from "@/components/layout/SmoothScrollProvider";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { MountainAssistant } from "@/components/ui/MountainAssistant";
 
 const oswald = Oswald({
   variable: "--font-oswald",
@@ -47,6 +48,7 @@ export default function RootLayout({
           <main id="main-content" className="flex-1 overflow-x-clip">
             {children}
           </main>
+          <MountainAssistant />
           <Footer />
         </SmoothScrollProvider>
       </body>
