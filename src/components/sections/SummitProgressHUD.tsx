@@ -34,9 +34,7 @@ export function SummitProgressHUD() {
   const currentMilestone =
     [...MILESTONES].reverse().find((m) => percent >= m.pct) ?? MILESTONES[0];
 
-  // SVG trail path length ~ 120
-  const pathLength = 120;
-  const dashOffset = pathLength - (pathLength * percent) / 100;
+  const dashOffset = 100 - percent;
 
   return (
     <aside
@@ -69,9 +67,10 @@ export function SummitProgressHUD() {
           />
           <path
             d="M4 48 L36 34 L62 40 L92 18 L112 24 L136 6"
+            pathLength={100}
             stroke="#C4A477"
             strokeWidth="2"
-            strokeDasharray={pathLength}
+            strokeDasharray={100}
             strokeDashoffset={dashOffset}
             strokeLinecap="round"
           />

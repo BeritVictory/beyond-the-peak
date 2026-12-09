@@ -57,7 +57,13 @@ export function Footer() {
         </div>
 
         <div className="mt-14 flex flex-col gap-4 border-t border-mist/15 pt-8 text-xs text-mist sm:flex-row sm:items-center sm:justify-between">
-          <p>© 2026 BEYOND THE PEAK — Chinh phục giới hạn.</p>
+          <div className="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:gap-4">
+            <p>© 2026 BEYOND THE PEAK — Chinh phục giới hạn.</p>
+            <span className="hidden text-mist/40 sm:inline">|</span>
+            <p className="text-snow/80">
+              Developer: Lý Minh Thắng, Nguyễn Văn Minh, Đặng Văn Tú
+            </p>
+          </div>
           <p>Dự án Digital Media Portfolio · Leave No Trace Vietnam</p>
         </div>
       </div>
