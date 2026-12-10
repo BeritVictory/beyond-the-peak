@@ -1,33 +1,21 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Volume2, VolumeX } from "lucide-react";
 
 const AUDIO_SRC = "/audio/dua-nhau-di-tron.mp3";
 
 /**
  * Ambient music player for "Đưa nhau đi trốn".
- * Attempts to start automatically on visit (and falls back to starting on first
- * user gesture if the browser's autoplay policy blocks unmuted playback),
+ * Attempts to auto-play on visit. When browser autoplay policy blocks unmuted
+ * playback before a gesture, it starts automatically on the user's first
+ * click, tap, key press, or wheel scroll (unless the user explicitly muted it),
  * while keeping an explicit accessible toggle button.
  */
 export function AudioToggle() {
   const [enabled, setEnabled] = useState(false);
   const userMutedRef = useRef(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
-
-  const startPlayback = useCallback(async () => {
-    const audio = audioRef.current;
-    if (!audio) return false;
-    try {
-      audio.volume = 0.65;
-      await audio.play();
-      setEnabled(true);
-      return true;
-    } catch {
-      return false;
-    }
-  }, []);
 
   useEffect(() => {
     const audio = new Audio(AUDIO_SRC);
@@ -38,44 +26,67 @@ export function AudioToggle() {
 
     let active = true;
 
-    const tryAuto = async () => {
-      if (!active || userMutedRef.current) return;
-      await startPlayback();
+    const onPlay = () => {
+      if (active) setEnabled(true);
     };
-    tryAuto();
+    const onPause = () => {
+      if (active) setEnabled(false);
+    };
 
-    const onFirstGesture = async () => {
-      if (!active || userMutedRef.current) return;
-      const ok = await startPlayback();
-      if (ok) {
-        window.removeEventListener("pointerdown", onFirstGesture);
-        window.removeEventListener("keydown", onFirstGesture);
-      }
+    audio.addEventListener("play", onPlay);
+    audio.addEventListener("pause", onPause);
+
+    const removeGestureListeners = () => {
+      window.removeEventListener("pointerdown", onFirstGesture);
+      window.removeEventListener("touchstart", onFirstGesture);
+      window.removeEventListener("keydown", onFirstGesture);
+      window.removeEventListener("wheel", onFirstGesture);
     };
+
+    const tryPlay = () => {
+      if (!active || userMutedRef.current) return;
+      audio
+        .play()
+        .then(() => {
+          removeGestureListeners();
+        })
+        .catch(() => {
+          // Autoplay blocked until first user gesture
+        });
+    };
+
+    const onFirstGesture = () => {
+      tryPlay();
+    };
+
+    tryPlay();
 
     window.addEventListener("pointerdown", onFirstGesture, { passive: true });
+    window.addEventListener("touchstart", onFirstGesture, { passive: true });
     window.addEventListener("keydown", onFirstGesture, { passive: true });
+    window.addEventListener("wheel", onFirstGesture, { passive: true });
 
     return () => {
       active = false;
-      window.removeEventListener("pointerdown", onFirstGesture);
-      window.removeEventListener("keydown", onFirstGesture);
+      removeGestureListeners();
+      audio.removeEventListener("play", onPlay);
+      audio.removeEventListener("pause", onPause);
       audio.pause();
       audioRef.current = null;
     };
-  }, [startPlayback]);
+  }, []);
 
-  const toggleAudio = async () => {
+  const toggleAudio = () => {
     const audio = audioRef.current;
     if (!audio) return;
 
     if (!enabled) {
       userMutedRef.current = false;
-      await startPlayback();
+      audio.volume = 0.65;
+      audio.play().catch(() => {});
     } else {
       userMutedRef.current = true;
       audio.pause();
-      setEnabled(false);
     }
   };
 
