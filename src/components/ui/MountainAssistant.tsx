@@ -44,7 +44,7 @@ function getAssistantReply(query: string): string {
     return "Thời tiết vùng núi thay đổi rất nhanh. Bạn nên kiểm tra dự báo trước nhiều ngày, chuẩn bị áo mưa/giữ ấm đầy đủ và chủ động hoãn chuyến đi nếu có cảnh báo dông lốc hoặc sạt lở.";
   }
 
-  return "Tôi có thể giải đáp về 6 cung đường (Fansipan, Tà Chì Nhù, Lảo Thẩn, Núi Bà Đen, Bạch Mộc Lương Tử, Tà Năng – Phan Dũng), trang bị 3 lớp, an toàn đường núi và nguyên tắc Leave No Trace. Bạn muốn hỏi chủ đề nào?";
+  return "Tôi có thể giải đáp về 10 ngọn núi từ Bắc vào Nam (Pu Si Lung, Lảo Thẩn, Kỳ Quan San, Tả Liên Sơn, Fansipan, Tà Chì Nhù, Bidoup – Núi Bà, Núi Bà Đen, Núi Chứa Chan, Núi Dinh), trang bị 3 lớp, an toàn đường núi và nguyên tắc Leave No Trace. Bạn muốn hỏi chủ đề nào?";
 }
 
 export function MountainAssistant() {

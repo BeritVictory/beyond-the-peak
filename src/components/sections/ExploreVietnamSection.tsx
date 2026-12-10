@@ -20,34 +20,30 @@ export function ExploreVietnamSection() {
               id="explore-heading"
               className="text-3xl font-semibold tracking-tight text-snow sm:text-5xl"
             >
-              Những đỉnh núi gọi tên hành trình
+              10 đỉnh núi từ Bắc vào Nam
             </h2>
           </div>
           <div className="max-w-md space-y-4">
             <p className="text-sm leading-relaxed text-mist">
-              Từ dãy Hoàng Liên Sơn hùng vĩ đến những trảng cỏ cao nguyên Nam
-              Trung Bộ, mỗi cung đường mang một sắc thái địa hình và bài học
-              riêng.
+              Hành trình trải dài từ biên viễn Pu Si Lung, Hoàng Liên Sơn đến
+              cao nguyên Lâm Viên và những ngọn núi miền Đông Nam Bộ.
             </p>
             <Link
               href="/destinations"
               className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.2em] text-sandstone hover:text-snow"
             >
-              Xem toàn bộ 6 điểm đến
+              Xem toàn bộ 10 điểm đến
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
         </div>
 
-        {/* Asymmetrical Editorial Grid */}
+        {/* Asymmetrical Editorial Grid (North to South) */}
         <div className="grid grid-cols-1 gap-8 md:grid-cols-12">
           {DESTINATIONS.map((dest, idx) => {
+            const mod = idx % 4;
             const spanClass =
-              idx === 0 || idx === 5
-                ? "md:col-span-7"
-                : idx === 1 || idx === 4
-                ? "md:col-span-5"
-                : "md:col-span-6";
+              mod === 0 || mod === 3 ? "md:col-span-7" : "md:col-span-5";
 
             return (
               <article

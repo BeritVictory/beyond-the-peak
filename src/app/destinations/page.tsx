@@ -7,7 +7,7 @@ import { DESTINATIONS } from "@/data/destinations";
 export const metadata: Metadata = {
   title: "Khám phá Việt Nam | BEYOND THE PEAK",
   description:
-    "Tổng hợp 6 cung đường và đỉnh núi tiêu biểu tại Việt Nam: Fansipan, Tà Chì Nhù, Lảo Thẩn, Núi Bà Đen, Bạch Mộc Lương Tử và Tà Năng – Phan Dũng.",
+    "Tổng hợp 10 ngọn núi tiêu biểu tại Việt Nam theo thứ tự từ Bắc vào Nam: Pu Si Lung, Lảo Thẩn, Kỳ Quan San, Tả Liên Sơn, Fansipan, Tà Chì Nhù, Bidoup – Núi Bà, Núi Bà Đen, Núi Chứa Chan và Núi Dinh.",
 };
 
 export default function DestinationsIndexPage() {
@@ -23,10 +23,10 @@ export default function DestinationsIndexPage() {
             Quay lại trang chủ
           </Link>
           <p className="font-display text-xs uppercase tracking-[0.28em] text-sandstone">
-            EXPLORE VIETNAM
+            EXPLORE VIETNAM · NORTH TO SOUTH
           </p>
           <h1 className="text-4xl font-semibold tracking-tight text-snow sm:text-6xl">
-            6 Điểm đến truyền cảm hứng
+            10 Ngọn núi từ Bắc vào Nam
           </h1>
           <p className="max-w-2xl text-sm leading-relaxed text-mist sm:text-base">
             Thông tin tổng quan về vị trí, độ cao tham khảo, đặc trưng địa hình
