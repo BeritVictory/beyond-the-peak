@@ -20,7 +20,7 @@ export function ExploreVietnamSection() {
               id="explore-heading"
               className="text-3xl font-semibold tracking-tight text-snow sm:text-5xl"
             >
-              10 đỉnh núi từ Bắc vào Nam
+              Top 10 đỉnh núi Trekking đẹp nhất nên thử tại Việt Nam
             </h2>
           </div>
           <div className="max-w-md space-y-4">

@@ -26,7 +26,7 @@ export default function DestinationsIndexPage() {
             EXPLORE VIETNAM · NORTH TO SOUTH
           </p>
           <h1 className="text-4xl font-semibold tracking-tight text-snow sm:text-6xl">
-            10 Ngọn núi từ Bắc vào Nam
+            Top 10 đỉnh núi Trekking đẹp nhất nên thử tại Việt Nam
           </h1>
           <p className="max-w-2xl text-sm leading-relaxed text-mist sm:text-base">
             Thông tin tổng quan về vị trí, độ cao tham khảo, đặc trưng địa hình
