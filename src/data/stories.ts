@@ -92,8 +92,8 @@ export const STORIES: StoryArticle[] = [
     publishedLabel: "Chuyên mục Biên tập",
     excerpt:
       "Trên những con dốc kéo dài, thử thách thực sự không chỉ nằm ở cơ bắp mà ở cuộc đối thoại thầm lặng bên trong tâm trí.",
-    coverImage: "/images/journey-3-trail.webp",
-    coverAlt: "Đường mòn dốc trên sườn núi cao",
+    coverImage: "/images/story-limit.webp",
+    coverAlt: "Hành trình vượt qua giới hạn bản thân trên đỉnh núi cao",
     sections: [
       {
         paragraphs: [
