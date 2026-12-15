@@ -135,7 +135,7 @@ export function MountainAssistant() {
   };
 
   return (
-    <div className="fixed bottom-6 left-5 z-40 sm:left-6">
+    <div className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] left-4 z-40 sm:bottom-6 sm:left-6">
       <AnimatePresence>
         {open && (
           <motion.div
@@ -208,7 +208,7 @@ export function MountainAssistant() {
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="Hỏi về cung đường, trang bị..."
                 aria-label="Nhập câu hỏi cho trợ lý"
-                className="flex-1 bg-transparent px-3 py-2.5 text-xs text-snow placeholder:text-mist focus:outline-none"
+                className="flex-1 bg-transparent px-3 py-2.5 text-base text-snow placeholder:text-mist focus:outline-none sm:text-xs"
               />
               <button
                 type="submit"

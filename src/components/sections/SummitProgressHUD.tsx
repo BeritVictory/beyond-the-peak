@@ -23,12 +23,16 @@ export function SummitProgressHUD() {
 
       const raw = Math.min(100, Math.max(0, (scrollTop / docHeight) * 100));
       setPercent(Math.round(raw));
-      setVisible(scrollTop > 350);
+      setVisible(scrollTop > 220);
     };
 
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener("resize", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, []);
 
   const currentMilestone =
@@ -39,16 +43,16 @@ export function SummitProgressHUD() {
   return (
     <aside
       aria-label="Chỉ báo tiến trình kể chuyện Scroll to Summit"
-      className={`fixed bottom-6 right-6 z-30 hidden xl:flex flex-col items-end gap-3 transition-opacity duration-500 ${
+      className={`fixed right-4 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-30 flex flex-col items-end transition-opacity duration-500 sm:right-6 sm:bottom-6 ${
         visible ? "opacity-100" : "opacity-0 pointer-events-none"
       }`}
     >
-      <div className="w-44 border border-mist/25 bg-midnight/85 p-3.5 backdrop-blur-md">
-        <div className="flex items-baseline justify-between">
-          <span className="font-display text-[10px] uppercase tracking-[0.22em] text-mist">
+      <div className="w-36 border border-mist/25 bg-midnight/90 p-2.5 backdrop-blur-md sm:w-44 sm:p-3.5">
+        <div className="flex items-baseline justify-between gap-2">
+          <span className="font-display text-[9px] uppercase tracking-[0.18em] text-mist sm:text-[10px] sm:tracking-[0.22em]">
             SCROLL TO SUMMIT
           </span>
-          <span className="font-display text-lg font-semibold text-sandstone">
+          <span className="font-display text-sm font-semibold text-sandstone sm:text-lg">
             {percent}%
           </span>
         </div>
@@ -56,7 +60,7 @@ export function SummitProgressHUD() {
         {/* Stylized SVG Mountain Trail */}
         <svg
           viewBox="0 0 140 54"
-          className="my-2.5 h-12 w-full"
+          className="my-1.5 h-8 w-full sm:my-2.5 sm:h-12"
           fill="none"
           aria-hidden="true"
         >
@@ -77,11 +81,11 @@ export function SummitProgressHUD() {
           <circle cx="136" cy="6" r="2.5" fill="#F1EFE7" />
         </svg>
 
-        <div className="space-y-0.5 border-t border-mist/15 pt-2">
-          <p className="text-[11px] font-medium text-snow">
+        <div className="space-y-0.5 border-t border-mist/15 pt-1.5 sm:pt-2">
+          <p className="truncate text-[10px] font-medium text-snow sm:text-[11px]">
             {currentMilestone.vi} · {currentMilestone.label}
           </p>
-          <p className="text-[10px] leading-snug text-mist">
+          <p className="hidden text-[10px] leading-snug text-mist sm:block">
             Minh họa kể chuyện, không phải dữ liệu GPS hay độ cao thực tế.
           </p>
         </div>

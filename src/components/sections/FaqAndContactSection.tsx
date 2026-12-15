@@ -194,7 +194,7 @@ export function FaqAndContactSection() {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Nguyễn Văn A"
-                      className="w-full border border-mist/30 bg-forest/50 px-3.5 py-2.5 text-sm text-snow placeholder:text-mist/60 focus:border-sandstone focus:outline-none"
+                      className="w-full border border-mist/30 bg-forest/50 px-3.5 py-2.5 text-base text-snow placeholder:text-mist/60 focus:border-sandstone focus:outline-none sm:text-sm"
                     />
                   </label>
                   <label className="block space-y-1.5">
@@ -207,7 +207,7 @@ export function FaqAndContactSection() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="ten@example.com"
-                      className="w-full border border-mist/30 bg-forest/50 px-3.5 py-2.5 text-sm text-snow placeholder:text-mist/60 focus:border-sandstone focus:outline-none"
+                      className="w-full border border-mist/30 bg-forest/50 px-3.5 py-2.5 text-base text-snow placeholder:text-mist/60 focus:border-sandstone focus:outline-none sm:text-sm"
                     />
                   </label>
                 </div>
@@ -220,7 +220,7 @@ export function FaqAndContactSection() {
                     <select
                       value={destination}
                       onChange={(e) => setDestination(e.target.value)}
-                      className="w-full border border-mist/30 bg-forest px-3.5 py-2.5 text-sm text-snow focus:border-sandstone focus:outline-none"
+                      className="w-full border border-mist/30 bg-forest px-3.5 py-2.5 text-base text-snow focus:border-sandstone focus:outline-none sm:text-sm"
                     >
                       {DESTINATIONS.map((d) => (
                         <option key={d.slug} value={d.slug}>
@@ -236,7 +236,7 @@ export function FaqAndContactSection() {
                     <select
                       value={level}
                       onChange={(e) => setLevel(e.target.value)}
-                      className="w-full border border-mist/30 bg-forest px-3.5 py-2.5 text-sm text-snow focus:border-sandstone focus:outline-none"
+                      className="w-full border border-mist/30 bg-forest px-3.5 py-2.5 text-base text-snow focus:border-sandstone focus:outline-none sm:text-sm"
                     >
                       <option value="Mới bắt đầu">Mới bắt đầu</option>
                       <option value="Đã đi 1–3 cung ngắn">
@@ -258,7 +258,7 @@ export function FaqAndContactSection() {
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     placeholder="Ví dụ: Cần lưu ý gì về trang bị giữ ấm khi đi Lảo Thẩn?"
-                    className="w-full border border-mist/30 bg-forest/50 px-3.5 py-2.5 text-sm text-snow placeholder:text-mist/60 focus:border-sandstone focus:outline-none"
+                    className="w-full border border-mist/30 bg-forest/50 px-3.5 py-2.5 text-base text-snow placeholder:text-mist/60 focus:border-sandstone focus:outline-none sm:text-sm"
                   />
                 </label>
 

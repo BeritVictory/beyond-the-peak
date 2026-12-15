@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Be_Vietnam_Pro, Oswald } from "next/font/google";
 import "./globals.css";
 import { SmoothScrollProvider } from "@/components/layout/SmoothScrollProvider";
@@ -24,6 +24,13 @@ export const metadata: Metadata = {
   title: "BEYOND THE PEAK — Chinh phục giới hạn",
   description:
     "Vượt giới hạn. Chạm tự do. Trải nghiệm kể chuyện tương tác về hành trình leo núi, khám phá thiên nhiên Việt Nam và tinh thần Leave No Trace.",
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#101413",
 };
 
 export default function RootLayout({
