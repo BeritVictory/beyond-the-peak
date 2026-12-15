@@ -170,7 +170,7 @@ export function TopographySection() {
                   fontWeight="600"
                   fontFamily="sans-serif"
                 >
-                  Đỉnh cao (Khái niệm)
+                  Đỉnh cao
                 </text>
               </g>
             </svg>

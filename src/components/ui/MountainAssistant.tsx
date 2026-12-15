@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { MessageSquare, Send, X } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { DESTINATIONS } from "@/data/destinations";
@@ -18,39 +18,85 @@ const QUICK_PROMPTS = [
   "Thông tin Fansipan",
 ];
 
-function getAssistantReply(query: string): string {
-  const q = query.toLowerCase();
+function getAssistantReply(query: string, turnCount: number): string {
+  const q = query.trim().toLowerCase();
 
+  // 1. Tra cứu trực tiếp 10 ngọn núi
   for (const dest of DESTINATIONS) {
     const slugKey = dest.slug.replace(/-/g, " ");
-    if (q.includes(dest.name.toLowerCase()) || q.includes(slugKey)) {
+    if (
+      q.includes(dest.name.toLowerCase()) ||
+      q.includes(slugKey) ||
+      (dest.slug === "ky-quan-san" && q.includes("bạch mộc")) ||
+      (dest.slug === "nui-chua-chan" && q.includes("gia lào")) ||
+      (dest.slug === "ta-lien-son" && q.includes("cổ trâu"))
+    ) {
       return `${dest.name} (${dest.location}) có độ cao tham khảo ${dest.elevation}. Độ khó: ${dest.difficulty} — ${dest.difficultyNote} Lưu ý an toàn: ${dest.safetyConsiderations[0]}`;
     }
   }
 
-  if (q.includes("mới") || q.includes("bắt đầu") || q.includes("dễ")) {
-    return "Nếu mới bắt đầu, bạn có thể rèn luyện với Núi Bà Đen (tùy tuyến đường bộ) hoặc tìm hiểu Lảo Thẩn sau khi đã tập sức bền 2–4 tuần. Luôn đi cùng người dẫn đường có kinh nghiệm.";
+  // 2. Lời chào & giao tiếp tự nhiên
+  if (/^(xin\s*)?(chào|hello|hi|hey|alo)\b/.test(q)) {
+    return "Chào bạn! Rất vui được đồng hành cùng bạn trên BEYOND THE PEAK. Bạn đang quan tâm đến đỉnh núi nào ở Việt Nam hay cần tư vấn chuẩn bị trang bị, thể lực cho chuyến đi sắp tới?";
   }
 
-  if (q.includes("3 lớp") || q.includes("quần áo") || q.includes("trang phục") || q.includes("giày")) {
-    return "Trang phục 3 lớp gồm: lớp trong thoát ẩm (tránh cotton), lớp giữa giữ nhiệt (áo nỉ/lông vũ nhẹ) và lớp ngoài chắn gió mưa. Ngoài ra cần giày bám đường đã đi quen chân và đèn pin đội đầu.";
+  if (q.includes("cảm ơn") || q.includes("thanks") || q.includes("thank you")) {
+    return "Không có gì đâu! Chúc bạn có những bước chân vững vàng và thật nhiều trải nghiệm đáng nhớ giữa thiên nhiên. Nếu cần tra cứu thêm gì cứ nhắn mình nhé.";
+  }
+
+  if (q.includes("bạn là ai") || q.includes("ai tạo") || q.includes("developer") || q.includes("nhóm")) {
+    return "Mình là Trợ lý cẩm nang của dự án BEYOND THE PEAK (Sản phẩm cuối khóa - Chuyên đề Công nghệ số, thực hiện bởi Lý Minh Thắng, Nguyễn Văn Minh và Đặng Văn Tú). Mình có thể hỗ trợ tra cứu 10 đỉnh núi trekking Việt Nam, kỹ năng an toàn và Leave No Trace.";
+  }
+
+  // 3. Gợi ý theo vùng miền / độ khó
+  if (q.includes("miền nam") || q.includes("đông nam bộ") || q.includes("gần sài gòn") || q.includes("tp.hcm")) {
+    return "Ở khu vực phía Nam, bạn có thể tham khảo Núi Dinh (~504 m, phù hợp người mới), Núi Chứa Chan (837 m, Đồng Nai) hoặc Núi Bà Đen (986 m, Tây Ninh). Xa hơn chút ở Tây Nguyên có Bidoup – Núi Bà (2.287 m, Lâm Đồng).";
+  }
+
+  if (q.includes("miền bắc") || q.includes("tây bắc") || q.includes("lào cai") || q.includes("lai châu") || q.includes("yên bái")) {
+    return "Các đỉnh nổi bật ở Tây Bắc trong danh sách gồm: Pu Si Lung (3.083 m), Lảo Thẩn (2.860 m), Kỳ Quan San (3.046 m), Tả Liên Sơn (2.996 m), Fansipan (3.143 m) và Tà Chì Nhù (2.979 m).";
+  }
+
+  if (q.includes("mới") || q.includes("bắt đầu") || q.includes("dễ") || q.includes("nên đi đâu")) {
+    return "Nếu mới bắt đầu, bạn nên khởi động với Núi Dinh (~504 m) hoặc Núi Chứa Chan (837 m) để làm quen nhịp thở, sau đó thử sức với Lảo Thẩn (2.860 m). Luôn đi theo nhóm hoặc có người dẫn đường bản địa.";
+  }
+
+  // 4. Trang bị, thể lực, ăn uống, cắm trại
+  if (q.includes("3 lớp") || q.includes("quần áo") || q.includes("trang phục") || q.includes("giày") || q.includes("ba lô")) {
+    return "Trang phục 3 lớp gồm: lớp trong thoát ẩm (tránh 100% cotton), lớp giữa giữ nhiệt (áo nỉ/lông vũ nhẹ) và lớp ngoài chắn gió mưa. Đừng quên giày trekking bám đường đã đi quen chân, gậy leo núi và đèn pin đội đầu.";
+  }
+
+  if (q.includes("thể lực") || q.includes("tập") || q.includes("chuẩn bị")) {
+    return "Bạn nên tập đều 2–4 tuần trước chuyến đi: đi bộ nhanh, leo cầu thang hoặc chạy nhẹ để tăng sức bền tim mạch, kết hợp squat/lunge để bảo vệ khớp gối khi xuống dốc.";
+  }
+
+  if (q.includes("nước") || q.includes("ăn") || q.includes("điện giải")) {
+    return "Khi leo núi nên uống từng ngụm nhỏ đều đặn, bổ sung gói điện giải để tránh chuột rút và mang đồ ăn nhẹ giàu năng lượng (hạt, thanh năng lượng, trái cây khô). Nhớ mang toàn bộ vỏ bao bì xuống núi nhé!";
   }
 
   if (q.includes("leave no trace") || q.includes("rác") || q.includes("môi trường")) {
-    return "Leave No Trace là bộ nguyên tắc bảo vệ thiên nhiên: mang 100% rác thải ra khỏi rừng, đi đúng lối mòn có sẵn, không bẻ cây, không xả thải xuống suối và tôn trọng cộng đồng bản địa.";
+    return "Leave No Trace (Không để lại dấu vết) nghĩa là: mang 100% rác thải cá nhân ra khỏi rừng, đi đúng lối mòn có sẵn, không bẻ cây hay xả thải xuống suối và tôn trọng đời sống cộng đồng bản địa.";
   }
 
-  if (q.includes("thời tiết") || q.includes("an toàn") || q.includes("mưa")) {
-    return "Thời tiết vùng núi thay đổi rất nhanh. Bạn nên kiểm tra dự báo trước nhiều ngày, chuẩn bị áo mưa/giữ ấm đầy đủ và chủ động hoãn chuyến đi nếu có cảnh báo dông lốc hoặc sạt lở.";
+  if (q.includes("thời tiết") || q.includes("an toàn") || q.includes("mưa") || q.includes("lạnh")) {
+    return "Thời tiết vùng núi thay đổi rất nhanh. Bạn cần xem dự báo trước nhiều ngày, chuẩn bị túi chống nước cho đồ giữ ấm và chủ động hoãn chuyến đi nếu có cảnh báo mưa lớn, dông lốc hoặc sạt lở.";
   }
 
-  return "Tôi có thể giải đáp về 10 ngọn núi từ Bắc vào Nam (Pu Si Lung, Lảo Thẩn, Kỳ Quan San, Tả Liên Sơn, Fansipan, Tà Chì Nhù, Bidoup – Núi Bà, Núi Bà Đen, Núi Chứa Chan, Núi Dinh), trang bị 3 lớp, an toàn đường núi và nguyên tắc Leave No Trace. Bạn muốn hỏi chủ đề nào?";
+  // 5. Xử lý thông minh, tự nhiên khi người dùng hỏi câu ngoài chủ đề
+  const offTopicResponses = [
+    `Câu hỏi "${query.trim()}" nằm ngoài phạm vi dữ liệu leo núi của mình, nhưng mình rất sẵn lòng hỗ trợ bạn về hành trình khám phá thiên nhiên! Bạn có muốn mình gợi ý một đỉnh núi phù hợp thể lực hoặc kiểm tra danh sách đồ cần mang không?`,
+    `Mình chuyên về cẩm nang trekking và 10 đỉnh núi tại Việt Nam nên chưa thể trả lời chính xác về "${query.trim()}". Thay vào đó, bạn thử hỏi mình về Fansipan, Tà Liên Sơn, cách mặc đồ 3 lớp hay mẹo giữ sức khi leo dốc nhé!`,
+    `Nghe thú vị đấy, dù "${query.trim()}" không thuộc chuyên môn leo núi của BEYOND THE PEAK. Nếu bạn đang tìm cảm hứng bước ra khỏi phố thị, hãy thử hỏi: "Mới leo núi nên đi đâu?" hoặc "Chuẩn bị thể lực thế nào?".`,
+  ];
+
+  return offTopicResponses[turnCount % offTopicResponses.length];
 }
 
 export function MountainAssistant() {
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
   const nextIdRef = useRef(1);
+  const messagesEndRef = useRef<HTMLDivElement>(null);
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
       id: "welcome",
@@ -59,6 +105,13 @@ export function MountainAssistant() {
     },
   ]);
   const reduced = useReducedMotion();
+
+  useEffect(() => {
+    if (!open) return;
+    messagesEndRef.current?.scrollIntoView({
+      behavior: reduced ? "auto" : "smooth",
+    });
+  }, [messages, open, reduced]);
 
   const sendMessage = (text: string) => {
     const trimmed = text.trim();
@@ -75,7 +128,7 @@ export function MountainAssistant() {
     const botMsg: ChatMessage = {
       id: `b-${bid}`,
       role: "bot",
-      text: getAssistantReply(trimmed),
+      text: getAssistantReply(trimmed, uid),
     };
     setMessages((prev) => [...prev, userMsg, botMsg]);
     setInput("");
@@ -126,6 +179,7 @@ export function MountainAssistant() {
                   {m.text}
                 </div>
               ))}
+              <div ref={messagesEndRef} />
             </div>
 
             <div className="flex flex-wrap gap-1.5 border-t border-mist/15 px-3 py-2">
