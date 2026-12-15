@@ -148,8 +148,8 @@ export const STORIES: StoryArticle[] = [
     publishedLabel: "Chuyên mục Biên tập",
     excerpt:
       "Sự bình yên mà rừng núi trao tặng chỉ thực sự bền vững khi mỗi người bước vào thiên nhiên bằng thái độ khiêm nhường và có trách nhiệm.",
-    coverImage: "/images/journey-2-forest.webp",
-    coverAlt: "Rừng núi yên bình trong sương sớm",
+    coverImage: "/images/story-peace.webp",
+    coverAlt: "Dòng sông và rừng cây trong sương sớm yên bình",
     sections: [
       {
         paragraphs: [
